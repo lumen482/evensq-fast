@@ -14,10 +14,9 @@ _EVEN_LAST = frozenset("02468")
 
 
 def even_square_sum(text: str) -> int:
-    total = 0
-    for v in map(int, filter(lambda tok: tok[-1] in _EVEN_LAST, text.split())):
-        total += v * v
-    return total
+    """The sum of v*v over the even tokens, the odd ones dropped by their last digit."""
+    even = (tok for tok in text.split() if tok[-1] in _EVEN_LAST)
+    return sum(v * v for v in map(int, even))
 
 
 def main() -> None:
